@@ -14,6 +14,11 @@ die() {
   exit 1
 }
 
+# Checked on the PATH the new shells will have, not this one's: a tool
+# installed into ~/.local/bin or ~/.npm-global/bin is found only once
+# ~/.profile.d/exports.sh is in place, which is what this switch installs.
+newpath=$(bash -c '. "$1" >/dev/null 2>&1; printf %s "$PATH"' _ "$GENERATION/home-files/.profile.d/exports.sh" || true)
+PATH=${newpath:-$PATH}
 missing=()
 while read -r kind cmd; do
   [[ -n $cmd ]] || continue
@@ -21,7 +26,7 @@ while read -r kind cmd; do
   if [[ $kind == required ]]; then missing+=("$cmd"); else warn "optional, not installed: $cmd"; fi
 done <"$REQUIREMENTS"
 ((${#missing[@]} == 0)) ||
-  die "Required, not installed: ${missing[*]}. Install them with the system's package manager; nothing was changed."
+  die "Required, not installed: ${missing[*]}. Install them (system packages, or a user install on the PATH ~/.profile.d sets up); nothing was changed."
 
 # What home-manager links: every leaf of home-files. Ours already when it is a
 # link into some generation's home-manager-files.
