@@ -2,6 +2,7 @@
   "name": "hu-tao",
   "flavour": "red",
   "mode": "dark",
+  "variant": "tonalspot",
   "colours": {
     "primary_paletteKeyColor": "7171ac",
     "secondary_paletteKeyColor": "76758e",
