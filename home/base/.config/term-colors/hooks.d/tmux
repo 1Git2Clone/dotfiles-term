@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Repaint tmux's statusline and borders when a server is running. The popups
+# read the palette themselves each time they open.
+tmux has-session 2>/dev/null || exit 0
+tmux run-shell -b tmux-apply-colors.sh

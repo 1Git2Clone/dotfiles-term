@@ -1,0 +1,6 @@
+# name	url	ref	runtime paths kept (space-separated; LICENSE* and COPYING* are always kept)
+zsh/zsh-autosuggestions	https://github.com/zsh-users/zsh-autosuggestions	v0.7.1	zsh-autosuggestions.zsh
+zsh/zsh-syntax-highlighting	https://github.com/zsh-users/zsh-syntax-highlighting	0.8.0	zsh-syntax-highlighting.zsh .version .revision-hash highlighters
+zsh/zsh-vi-mode	https://github.com/jeffreytse/zsh-vi-mode	v0.12.0	zsh-vi-mode.zsh
+tmux/resurrect	https://github.com/tmux-plugins/tmux-resurrect	v4.0.0	resurrect.tmux scripts strategies save_command_strategies
+tmux/continuum	https://github.com/tmux-plugins/tmux-continuum	v3.1.0	continuum.tmux scripts

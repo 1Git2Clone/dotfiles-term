@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Render the colour templates from the live palette, then run the hooks.
+#
+#   term-colors-apply           render if the palette or a template changed
+#   term-colors-apply --force   render regardless
+#   term-colors-apply --scheme  print the palette file in use, and exit
+#
+# The palette is caelestia's live scheme when there is one, else
+# ~/.config/term-colors/scheme.json, a plain file of yours: edit it in place.
+# Every trigger ends here: each zsh prompt (cheap: two stats), the
+# workstation's systemd path unit (instant), and install/activation.
+#
+#   ~/.config/term-colors/templates/<name>  @key@ is replaced by #<colours.key>
+#   ~/.local/state/term-colors/<name>       the rendered file, which the program
+#                                           is pointed at (STARSHIP_CONFIG,
+#                                           LG_CONFIG_FILE, a link, ...)
+#   ~/.config/term-colors/hooks.d/*         run afterwards with the palette path:
+#                                           whatever must be told (tmux) or
+#                                           merged rather than replaced
+set -euo pipefail
+
+config=${XDG_CONFIG_HOME:-$HOME/.config}/term-colors
+state=${XDG_STATE_HOME:-$HOME/.local/state}/term-colors
+stamp=$state/.rendered
+
+scheme=${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json
+[[ -r $scheme ]] || scheme=$config/scheme.json
+
+case "${1:-}" in
+  --scheme)
+    echo "$scheme"
+    exit 0
+    ;;
+  --force) rm -f "$stamp" ;;
+  "") ;;
+  *)
+    echo "usage: term-colors-apply [--force|--scheme]" >&2
+    exit 2
+    ;;
+esac
+
+[[ -r $scheme ]] || {
+  echo "term-colors-apply: no palette at $scheme" >&2
+  exit 1
+}
+
+# Nothing newer than the last render: done. A template or hook a switch/push
+# relinked counts too: no -L, so it is the link's own mtime that is compared,
+# not its store target's (always 1970).
+if [[ -e $stamp && ! $scheme -nt $stamp ]]; then
+  newer=$(find "$config/templates" "$config/hooks.d" -newer "$stamp" -print -quit 2>/dev/null || true)
+  [[ -z $newer ]] && exit 0
+fi
+
+mkdir -p "$state"
+# One sed program from the palette: s/@key@/#rrggbb/g per colour. Keys are
+# [A-Za-z0-9_] and values hex, so neither needs escaping.
+sed_prog=$(jq -r '.colours | to_entries[] | "s/@\(.key)@/#\(.value)/g"' "$scheme")
+
+shopt -s nullglob
+for tpl in "$config"/templates/*; do
+  name=${tpl##*/}
+  tmp=$(mktemp "$state/.$name.XXXXXX")
+  sed -e "$sed_prog" "$tpl" >"$tmp"
+  left=$(grep -o '@[A-Za-z0-9_]*@' "$tmp" | sort -u | tr '\n' ' ' || true)
+  [[ -z $left ]] || echo "term-colors-apply: $name: not in the palette: $left" >&2
+  chmod 644 "$tmp"
+  mv -f "$tmp" "$state/$name" # atomic: a reader never sees half a file
+done
+
+for hook in "$config"/hooks.d/*; do
+  [[ -x $hook ]] || continue
+  "$hook" "$scheme" || echo "term-colors-apply: hook ${hook##*/} failed" >&2
+done
+
+touch "$stamp"

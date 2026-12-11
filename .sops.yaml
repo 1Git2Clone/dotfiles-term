@@ -1,0 +1,24 @@
+# Who can decrypt this repo's encrypted values.
+#
+# Committed on purpose: these are age *public* keys. Adding a recipient after
+# a value has been encrypted does not grant access retroactively — the file
+# must be rewritten with `sops updatekeys secrets/secrets.yaml` — so it is
+# much cheaper to list everyone up front than to rekey later.
+#
+# Lose every private key listed here and the encrypted values are gone. There
+# is no recovery path, by design.
+keys:
+  # Your personal key: ~/.sops-nix/key.txt on the workstation (modules/secrets.nix).
+  - &primary age1jp2ax426u8njvnrg29xgj3qlj4w0vjjslu3v5pqsppta99utpg7qutlsx8
+
+  # Offline recovery key, carried over from the vps repo so a single lost
+  # laptop is not a total loss. Drop this line if you would rather the two
+  # repos not share a recovery identity.
+  - &backup age16ad0nfs0wxfllttnw5tdjl9vyjlyqe5dlcrzqdnr7c87wz8lyf8qp52wft
+
+creation_rules:
+  - path_regex: secrets/[^/]+\.yaml$
+    key_groups:
+      - age:
+          - *primary
+          - *backup
