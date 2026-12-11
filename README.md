@@ -16,7 +16,7 @@ directory in `home/` that mirrors `$HOME`.
 |---|---|:-:|:-:|
 | `base` | zsh (vendored plugins, no framework), starship, `~/.profile.d`, tmux + popups/pins, neovim ([nvim-config](https://git.hu-tao.dev/hutao/nvim-config)), lazygit, `~/.gitconfig` with **no identity**, cli-utils' tmux/git/files/system scripts | ✓ | ✓ |
 | `identity` | `~/.config/git/identity`: name, email, signing, credential helpers | ✓ | |
-| `agents` | Claude Code, opencode, Codex, Cursor, Grok and Pi configs; one MCP catalog for all six (`mcp/`); the shared MCP servers as user services; ccstatusline; workmux; shell-notify; the agents' tmux and zsh role files | ✓ | |
+| `agents` | Claude Code, opencode, Codex, Cursor, Grok and Pi configs; one MCP catalog for all six (`mcp/`); the shared MCP servers as user services; ccstatusline; workmux; the agents' tmux and zsh role files | ✓ | |
 | `secrets` | sops-nix with `~/.sops-nix/key.txt`: the LLM keys and the Forgejo push token | ✓ | |
 | `kitty` | kitty's config, its colours rendered live from the palette (a `USR1` reloads open windows), and a quieter bell | ✓ | |
 
@@ -70,8 +70,8 @@ lists them.
 - **base, optional:** starship, lsd, lazygit, atuin, rg, fastfetch, python3
 - **identity:** gpg (required), gh (optional)
 - **agents:** node, npx, mcp-proxy, playwright-mcp and codebase-memory-mcp are
-  required. The agent CLIs themselves, workmux, openrouter-image-mcp and
-  notify-send are optional.
+  required. The agent CLIs themselves, workmux and openrouter-image-mcp are
+  optional.
 
 Neovim's language servers and formatters come from mason, which works on any
 FHS distro. Only NixOS needed them from Nix.
