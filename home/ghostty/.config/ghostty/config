@@ -13,3 +13,6 @@ window-decoration = none
 # The pixels left over below the last row, split above and below as kitty
 # does, so tmux's status bar isn't lifted off the bottom edge.
 window-padding-balance = true
+# No padding of its own (Ghostty's default is 2 px a side), as kitty.
+window-padding-x = 0
+window-padding-y = 0
