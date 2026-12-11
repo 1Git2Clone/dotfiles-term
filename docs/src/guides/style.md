@@ -39,7 +39,9 @@ the family `fc-list : family` prints.
 | `terminalOpacity` | `0.95` | Hyprland's focused terminals |
 | `terminalOpacityInactive` | `0.9` | Hyprland's unfocused terminals |
 
-This repo itself only uses the fonts, in kitty. The opacity keys, and the font
+This repo itself uses the fonts in kitty and in fontconfig's defaults (what
+`sans-serif` and `monospace` mean, and `fontAntialias` for the two chosen
+fonts), which reach every program that asks fontconfig. The opacity keys, and the font
 everywhere else, are
 [dotfiles-desktop](https://1git2clone.github.io/dotfiles-desktop/guides/style.html)'s.
 A key you leave out of your file falls back to `style.defaults.json`, which a

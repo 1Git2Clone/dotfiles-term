@@ -25,3 +25,8 @@ the name with `fc-list : family`.
 
 `~/.sops-nix/key.txt` decrypts every secret. It is never pushed, never in the
 server tree, and never read by anything but sops-nix.
+
+## fontconfig takes XML
+
+`fontconfig.conf` puts the font names into XML unescaped. A family name with
+`&` or `<` in it breaks the file, and fontconfig ignores it with a warning.

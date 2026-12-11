@@ -21,6 +21,10 @@ in
       # The rendered colours, live: a palette change repaints kitty at once.
       ".config/kitty/colors.conf".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/term-colors/kitty.conf";
+      # What sans-serif and monospace mean, and the style's font smoothing:
+      # for kitty, and every other program on this machine's desktop.
+      ".config/fontconfig/conf.d/50-term-style.conf".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/term-colors/fontconfig.conf";
       ".config/kitty/bell.conf".source = pkgs.writeText "bell.conf" ''
         bell_path ${quietBell}
       '';
