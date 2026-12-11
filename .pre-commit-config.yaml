@@ -80,7 +80,7 @@ repos:
       # A `--override-input git+file://...` left in the lock builds only here.
       - id: lock-has-no-local-inputs
         name: flake.lock has no local inputs
-        entry: "sh -c '! grep -nE \"git[+]file|.type.: .path.\" flake.lock'"
+        entry: "sh -c '! grep -nE \"git[+]file|.url.: .file:|.type.: .path.\" flake.lock'"
         language: system
         files: ^flake\.lock$
         pass_filenames: false
