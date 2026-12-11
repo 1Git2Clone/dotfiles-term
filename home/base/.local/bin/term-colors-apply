@@ -10,7 +10,10 @@
 # Every trigger ends here: each zsh prompt (cheap: two stats), the
 # workstation's systemd path unit (instant), and install/activation.
 #
-#   ~/.config/term-colors/templates/<name>  @key@ is replaced by #<colours.key>
+#   ~/.config/term-colors/templates/<name>  @key@ is replaced by #rrggbb,
+#                                           @key.hex@ by rrggbb (append an
+#                                           alpha: @key.hex@ee) and @key.rgb@
+#                                           by r,g,b (rgba(@key.rgb@, 0.5))
 #   ~/.local/state/term-colors/<name>       the rendered file, which the program
 #                                           is pointed at (STARSHIP_CONFIG,
 #                                           LG_CONFIG_FILE, a link, ...)
@@ -53,16 +56,22 @@ if [[ -e $stamp && ! $scheme -nt $stamp ]]; then
 fi
 
 mkdir -p "$state"
-# One sed program from the palette: s/@key@/#rrggbb/g per colour. Keys are
+# One sed program from the palette, three forms per colour. Keys are
 # [A-Za-z0-9_] and values hex, so neither needs escaping.
-sed_prog=$(jq -r '.colours | to_entries[] | "s/@\(.key)@/#\(.value)/g"' "$scheme")
+sed_prog=$(jq -r '
+  def byte: ascii_downcase | explode | map(if . >= 97 then . - 87 else . - 48 end) | .[0] * 16 + .[1];
+  .colours | to_entries[]
+  | "s/@\(.key)@/#\(.value)/g",
+    "s/@\(.key)\\.hex@/\(.value)/g",
+    "s/@\(.key)\\.rgb@/\([.value[0:2], .value[2:4], .value[4:6]] | map(byte | tostring) | join(","))/g"
+' "$scheme")
 
 shopt -s nullglob
 for tpl in "$config"/templates/*; do
   name=${tpl##*/}
   tmp=$(mktemp "$state/.$name.XXXXXX")
   sed -e "$sed_prog" "$tpl" >"$tmp"
-  left=$(grep -o '@[A-Za-z0-9_]*@' "$tmp" | sort -u | tr '\n' ' ' || true)
+  left=$(grep -oE '@[A-Za-z0-9_]+(\.(hex|rgb))?@' "$tmp" | sort -u | tr '\n' ' ' || true)
   [[ -z $left ]] || echo "term-colors-apply: $name: not in the palette: $left" >&2
   chmod 644 "$tmp"
   mv -f "$tmp" "$state/$name" # atomic: a reader never sees half a file
