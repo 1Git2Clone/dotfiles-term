@@ -1,5 +1,6 @@
-# `nix-node` is the runner label with both nix and node, which the checkout
-# action needs.
+# Twin of .github/workflows/ci.yml; its presence keeps Forgejo from running
+# the GitHub file. Kept for when a Forgejo runner is up again: `nix-node` is
+# the runner label with both nix and node, which the checkout action needs.
 name: CI
 
 on:
@@ -46,7 +47,7 @@ jobs:
       # generation (sops-nix checks secrets.yaml has every key it renders),
       # both apps (shellchecked by writeShellApplication), and tests/: every
       # install path on a fake home, the shells left behind, and the role
-      # split -- no identity or agents on a server.
+      # split -- no identity, agents or kitty on a server.
       - name: Build checks and run tests
         run: |
           nix build --print-build-logs \
