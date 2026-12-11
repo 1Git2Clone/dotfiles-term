@@ -9,11 +9,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797019383,
-        "narHash": "sha256-8HDhdNtLeXkaXQzR7RiRNwgtQarZtiXFSCF/cY8I7JM=",
+        "lastModified": 1797019881,
+        "narHash": "sha256-j76iwzOOIV9ak0P+mUDxWG8S+tNP/WDKt2GCT5vECeM=",
         "ref": "main",
-        "rev": "82fbcd30c75be3e151e31e3e8874b9cc312f9017",
-        "revCount": 57,
+        "rev": "fab91da15500ccbac053faae36d1d78b18fa8537",
+        "revCount": 58,
         "type": "git",
         "url": "https://git.hu-tao.dev/hutao/cli-utils"
       },
@@ -99,11 +99,11 @@
     },
     "nvim-config": {
       "locked": {
-        "lastModified": 1796983475,
-        "narHash": "sha256-QYxtL31CMAGivw61DZJsav8O/svAspgIX4hxjtkLB7Y=",
+        "lastModified": 1797019881,
+        "narHash": "sha256-YayPzWmJnocEYL/RXWl+qCNkW90wjbleDl7ypnKUb5U=",
         "ref": "main",
-        "rev": "efd84d8b5ec03dae84b8a20f7389512e1600040b",
-        "revCount": 71,
+        "rev": "6dcca654c97f18bde966ab1e8c0f70d8648c47b7",
+        "revCount": 72,
         "type": "git",
         "url": "https://git.hu-tao.dev/hutao/nvim-config"
       },
