@@ -133,7 +133,6 @@ in
         "pi"
         "workmux"
         "openrouter-image-mcp"
-        "notify-send" # shell-notify, the Claude hooks
         "python3"
       ];
     };
