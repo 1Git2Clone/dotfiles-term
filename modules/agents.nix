@@ -55,8 +55,12 @@ let
     [ -r "$ours" ] || exit 0
     mkdir -p "$(dirname "$conf")"
     if [ -s "$conf" ]; then
-      ${lib.getExe pkgs.yq-go} eval-all '. as $i ireduce ({}; . * $i)' "$conf" "$ours" > "$conf.tmp"
-      mv "$conf.tmp" "$conf"
+      # A temp file of its own: a switch's render and the path unit's can run
+      # this at once, and a shared name lets one mv steal the other's file.
+      tmp=$(mktemp "$conf.XXXXXX")
+      ${lib.getExe pkgs.yq-go} eval-all '. as $i ireduce ({}; . * $i)' "$conf" "$ours" > "$tmp"
+      chmod 644 "$tmp"
+      mv "$tmp" "$conf"
     else
       install -m644 "$ours" "$conf"
     fi
