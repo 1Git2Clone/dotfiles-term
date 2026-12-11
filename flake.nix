@@ -180,14 +180,15 @@
       devShells.${system} = {
         default = pkgs.mkShell {
           packages = lintTools ++ [
+            pkgs.mdbook
             pkgs.sops
             pkgs.age
             pkgs.yq-go
             pkgs.shfmt
           ];
         };
-        # What CI and the pre-commit hooks run in.
-        ci = pkgs.mkShell { packages = lintTools; };
+        # What CI and the pre-commit hooks run in; mdbook builds docs/.
+        ci = pkgs.mkShell { packages = lintTools ++ [ pkgs.mdbook ]; };
       };
 
       formatter.${system} = pkgs.nixfmt;
