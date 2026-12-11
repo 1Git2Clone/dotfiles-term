@@ -1,0 +1,72 @@
+# Twin of .forgejo/workflows/ci.yml, for the GitHub mirror. Forgejo reads
+# .forgejo/workflows first and only falls back to this directory when that is
+# absent, so each forge runs its own file.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Format and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      # The same hooks as the local commit hook: nixfmt, statix, deadnix,
+      # shellcheck, zsh -n, file hygiene, encrypted secrets, no local flake
+      # inputs.
+      - name: pre-commit
+        run: nix develop .#ci -c pre-commit run --all-files --show-diff-on-failure
+
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      # Evaluates both homes and every output.
+      - name: nix flake check (eval)
+        run: nix flake check --no-build --print-build-logs
+
+      # The server tree (fails on any /nix/store reference), the workstation
+      # generation (sops-nix checks secrets.yaml has every key it renders),
+      # both apps (shellchecked by writeShellApplication), and tests/: every
+      # install path on a fake home, the shells left behind, and the role
+      # split -- no identity, agents or kitty on a server.
+      - name: Build checks and run tests
+        run: |
+          nix build --print-build-logs \
+            .#checks.x86_64-linux.serverTree \
+            .#checks.x86_64-linux.workstation \
+            .#checks.x86_64-linux.switchApp \
+            .#checks.x86_64-linux.pushApp \
+            .#checks.x86_64-linux.tests
+
+      # vendor/ must be exactly what scripts/vendor-update.sh makes from
+      # vendor/sources.tsv: no hand edits to upstream code.
+      - name: Vendored plugins match their pins
+        run: |
+          nix run .#vendor-update
+          git status --porcelain -- vendor
+          test -z "$(git status --porcelain -- vendor)"

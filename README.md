@@ -195,7 +195,7 @@ They also check that every value in `secrets/` is encrypted and that
 nix develop .#ci -c pre-commit install
 ```
 
-CI (`.forgejo/workflows/ci.yml`) runs the hooks and every check. It also
+CI (`.github/workflows/ci.yml` on the GitHub mirror, with a twin in `.forgejo/workflows/`) runs the hooks and every check. It also
 re-vendors from `vendor/sources.tsv` and fails on any difference.
 
 ## Inputs
