@@ -44,6 +44,9 @@
           username,
           homeDirectory,
           roles,
+          # Another flake's roles (dotfiles-desktop): modules that declare
+          # term.roles.<name> and write term.files like the ones here.
+          modules ? [ ],
         }:
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
@@ -54,7 +57,20 @@
               home = { inherit username homeDirectory; };
               term.roles = lib.genAttrs roles (_: true);
             }
-          ];
+          ]
+          ++ modules;
+        };
+
+      # `nix run .#switch` for any home: requirements, collisions, activate.
+      mkSwitch =
+        name: home:
+        pkgs.writeShellApplication {
+          inherit name;
+          runtimeEnv = {
+            GENERATION = home.activationPackage;
+            REQUIREMENTS = pkgs.writeText "requirements" home.config.term.requirementsText;
+          };
+          text = builtins.readFile ./scripts/switch.sh;
         };
 
       homes = {
@@ -93,14 +109,7 @@
         zsh
       ];
 
-      switchApp = pkgs.writeShellApplication {
-        name = "dotfiles-term-switch";
-        runtimeEnv = {
-          GENERATION = homes.workstation.activationPackage;
-          REQUIREMENTS = pkgs.writeText "requirements" homes.workstation.config.term.requirementsText;
-        };
-        text = builtins.readFile ./scripts/switch.sh;
-      };
+      switchApp = mkSwitch "dotfiles-term-switch" homes.workstation;
 
       pushApp = pkgs.writeShellApplication {
         name = "dotfiles-term-push";
@@ -114,6 +123,14 @@
     in
     {
       homeConfigurations = homes;
+
+      # For dotfiles-desktop, which builds one home of these roles and its own:
+      # home-manager keeps one generation per user, so two switches would
+      # each delete the other's links.
+      lib = {
+        inherit mkHome mkSwitch;
+        files = import ./lib/files.nix { inherit lib; };
+      };
 
       packages.${system} = {
         inherit serverTree;
