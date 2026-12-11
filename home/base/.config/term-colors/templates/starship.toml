@@ -25,7 +25,7 @@ format = "[ $symbol ]($style)"
 
 [os.symbols]
 Arch = ""
-CachyOS = ""
+CachyOS = ""
 EndeavourOS = ""
 Manjaro = ""
 Debian = ""
