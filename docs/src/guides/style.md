@@ -33,6 +33,7 @@ the family `fc-list : family` prints.
 | `fontSize` | `10` | the interface's size, in points |
 | `fontMono` | `JetBrainsMono Nerd Font` | terminals, code, and the `monospace` family |
 | `fontMonoSize` | `9` | kitty's size, in points |
+| `fontAntialias` | `true` | smoothed glyph edges; `false` keeps a pixel font like Monocraft sharp, so its small letters stay readable |
 | `windowOpacity` | `0.95` | Hyprland's focused windows |
 | `windowOpacityInactive` | `0.85` | Hyprland's unfocused windows |
 | `terminalOpacity` | `0.95` | Hyprland's focused terminals |

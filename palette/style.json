@@ -3,6 +3,7 @@
   "fontSize": 10,
   "fontMono": "JetBrainsMono Nerd Font",
   "fontMonoSize": 9,
+  "fontAntialias": true,
   "windowOpacity": 0.95,
   "windowOpacityInactive": 0.85,
   "terminalOpacity": 0.95,
