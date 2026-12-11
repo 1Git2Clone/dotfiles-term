@@ -38,7 +38,7 @@ zsh_probe() {
 # ── Server ──────────────────────────────────────────────────────────────────
 echo "== server tree"
 ok "nothing of the identity or agents roles" \
-  '! grep -rlE "ivan@hu-tao.dev|OPENROUTER_API_KEY|sops-nix|EADC31C" "$TREE" && [[ ! -e $TREE/home/.claude && ! -e $TREE/home/.config/git/identity ]]'
+  '! grep -rlE "ivan@hu-tao.dev|OPENROUTER_API_KEY|sops-nix|EADC31C" "$TREE" && [[ ! -e $TREE/home/.claude && ! -e $TREE/home/.config/git/identity && ! -e $TREE/home/.config/kitty ]]'
 ok "no store paths" '! grep -rlF /nix/store "$TREE"'
 
 export HOME=$T/home
@@ -141,6 +141,8 @@ chmod -R u+w "$W"
 probe=$(zsh_probe "$W")
 ok "zsh starts clean from store links, agents role on, identity set" \
   '[[ $probe == "probe 1 1 1 1 [ivan@hu-tao.dev]" ]]' 'printf "%s\n" "$probe"'
+ok "kitty role: config and its colour template" \
+  '[[ -e $W/.config/kitty/kitty.conf && -e $W/.config/term-colors/templates/kitty.conf && -e $W/.config/kitty/bell.conf ]]'
 ok "no placeholder outside templates" \
   '! grep -rlE "@(primary|tertiary|crust|onPrimary)@" -- $(find -L "$W" -type f -not -path "*/term-colors/templates/*" -not -path "*/nvim/*" -not -path "*/opencode/*")'
 

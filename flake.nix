@@ -67,6 +67,7 @@
             "identity"
             "agents"
             "secrets"
+            "kitty"
           ];
         };
 
