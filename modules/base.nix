@@ -44,9 +44,9 @@ in
       files.fromDir ../home/base
       // files.fromDir' ".local/share/zsh/plugins" ../vendor/zsh
       // files.fromDir' ".local/share/tmux/plugins" ../vendor/tmux
-      // lib.filterAttrs (
-        target: _: !(lib.elem (lib.removePrefix ".config/nvim/" target) nvimState)
-      ) (files.fromDir' ".config/nvim" nvimSrc)
+      // lib.filterAttrs (target: _: !(lib.elem (lib.removePrefix ".config/nvim/" target) nvimState)) (
+        files.fromDir' ".config/nvim" nvimSrc
+      )
       // files.bin (
         lib.removeAttrs scripts.tmux agentTmuxScripts
         // scripts.git
@@ -71,14 +71,17 @@ in
     # Render once the new templates are linked. Workstation only; install.sh
     # does the same on servers. The system's PATH, for its jq: activation runs
     # with home-manager's own.
-    home.activation.termColors = lib.hm.dag.entryAfter [
-      "linkGeneration"
-      "termSeeds"
-    ] ''
-      run env PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" \
-        ${lib.getExe pkgs.bash} "$HOME/.local/bin/term-colors-apply" --force \
-        || warnEcho "term-colors-apply failed; colours keep their last render"
-    '';
+    home.activation.termColors =
+      lib.hm.dag.entryAfter
+        [
+          "linkGeneration"
+          "termSeeds"
+        ]
+        ''
+          run env PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" \
+            ${lib.getExe pkgs.bash} "$HOME/.local/bin/term-colors-apply" --force \
+            || warnEcho "term-colors-apply failed; colours keep their last render"
+        '';
 
     # Instant re-render on the workstation (servers re-render at the next
     # prompt): the palette and caelestia's live scheme, by directory -- editors
@@ -119,6 +122,11 @@ in
         "jq"
       ];
       optional = [
+        # nvim-treesitter compiles its parsers with these
+        "tree-sitter"
+        "cc"
+        # the system clipboard on Wayland; elsewhere tmux and nvim use OSC 52
+        "wl-copy"
         "starship"
         "lsd"
         "lazygit"
