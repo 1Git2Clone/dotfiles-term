@@ -5,6 +5,11 @@ config-file = ?style
 config-file = ?smoothing
 
 background-opacity = 0.95
+# Through cells with a background of their own too (Neovim and tmux paint
+# every cell), as kitty does; Ghostty keeps them opaque by default.
+background-opacity-cells = true
+# A little heavier, nearer kitty's text: Ghostty's light hinting is thin.
+font-thicken = true
 cursor-style = block
 mouse-hide-while-typing = true
 confirm-close-surface = false
