@@ -11,7 +11,7 @@
       "locked": {
         "lastModified": 1796979847,
         "narHash": "sha256-P/9OhCRTHFLsXxDpf42OVKNhiB6sDFDXsTu4BGg0gQc=",
-        "ref": "dotfiles-term",
+        "ref": "main",
         "rev": "078c36fc119337aef17ceeb5c61ea1788ffd3081",
         "revCount": 56,
         "type": "git",
@@ -101,7 +101,7 @@
       "locked": {
         "lastModified": 1796983475,
         "narHash": "sha256-QYxtL31CMAGivw61DZJsav8O/svAspgIX4hxjtkLB7Y=",
-        "ref": "dotfiles-term",
+        "ref": "main",
         "rev": "efd84d8b5ec03dae84b8a20f7389512e1600040b",
         "revCount": 71,
         "type": "git",
