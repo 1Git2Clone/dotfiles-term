@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# kitty re-reads its config, colors.conf included, on USR1.
+command -v pkill >/dev/null || exit 0
+pkill -USR1 -x kitty || true

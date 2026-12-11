@@ -18,6 +18,7 @@ directory in `home/` that mirrors `$HOME`.
 | `identity` | `~/.config/git/identity`: name, email, signing, credential helpers | ✓ | |
 | `agents` | Claude Code, opencode, Codex, Cursor, Grok and Pi configs; one MCP catalog for all six (`mcp/`); the shared MCP servers as user services; ccstatusline; workmux; shell-notify; the agents' tmux and zsh role files | ✓ | |
 | `secrets` | sops-nix with `~/.sops-nix/key.txt`: the LLM keys and the Forgejo push token | ✓ | |
+| `kitty` | kitty's config, its colours rendered live from the palette (a `USR1` reloads open windows), and a quieter bell | ✓ | |
 
 Without the identity role, git has no `user.email`, so a commit on a server
 fails instead of going out under your name. If one server really needs an
@@ -141,6 +142,7 @@ Each program is pointed at its rendered file:
 | `lazygit.yml` | lazygit | `LG_CONFIG_FILE` |
 | `ccstatusline.json` | ccstatusline | `~/.config/ccstatusline/settings.json` links to it |
 | `workmux.yaml` | workmux | merged into its `config.yaml` by `hooks.d/workmux` |
+| `kitty.conf` | kitty | `~/.config/kitty/colors.conf` links to it; `hooks.d/kitty` sends `USR1` |
 
 After rendering, the scripts in `~/.config/term-colors/hooks.d/` run. `tmux`
 repaints a running server.

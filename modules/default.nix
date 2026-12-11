@@ -32,10 +32,11 @@ in
     ./identity.nix
     ./agents.nix
     ./secrets.nix
+    ./kitty.nix
   ];
 
   options.term = {
-    roles = lib.genAttrs [ "base" "identity" "agents" "secrets" ] (
+    roles = lib.genAttrs [ "base" "identity" "agents" "secrets" "kitty" ] (
       name:
       lib.mkOption {
         type = lib.types.bool;
