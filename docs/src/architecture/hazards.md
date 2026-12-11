@@ -30,3 +30,11 @@ server tree, and never read by anything but sops-nix.
 
 `fontconfig.conf` puts the font names into XML unescaped. A family name with
 `&` or `<` in it breaks the file, and fontconfig ignores it with a warning.
+
+## kitty always smooths
+
+kitty ignores fontconfig's `antialias` ([kitty #367](https://github.com/kovidgoyal/kitty/issues/367):
+the maintainer won't add it). A pixel font is only sharp there at a multiple
+of its grid: Monocraft's is 9 px, so 6.75 or 13.5 pt on a 96 dpi screen. At
+other sizes its small letters blur, a "c" into an "o". Ghostty's `monochrome`
+flag, which `fontAntialias: false` sets, has no such limit.

@@ -84,6 +84,7 @@
             "agents"
             "secrets"
             "kitty"
+            "ghostty"
           ];
         };
 

@@ -15,6 +15,7 @@ nix eval .#homeConfigurations.server.config.term.requirementsText --raw
   required. The agent CLIs themselves, workmux and openrouter-image-mcp are
   optional.
 - **kitty:** kitty, pkill (both optional)
+- **ghostty:** ghostty, pkill (both optional)
 
 Neovim's language servers and formatters come from mason, which works on any
 FHS distro. Only NixOS needed them from Nix.
@@ -47,6 +48,8 @@ sudo pacman -S claude-code openai-codex
 paru -S workmux-bin opencode-bin cursor-cli
 # kitty, and the default font
 sudo pacman -S kitty ttf-jetbrains-mono-nerd
+# ghostty
+sudo pacman -S ghostty
 ```
 
 On plain Arch, `claude-code` comes from the AUR; CachyOS has it in its repos.

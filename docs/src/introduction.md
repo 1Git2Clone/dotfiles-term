@@ -23,6 +23,7 @@ directory in `home/` that mirrors `$HOME`.
 | `agents` | Claude Code, opencode, Codex, Cursor, Grok and Pi configs; one MCP catalog for all six (`mcp/`); the shared MCP servers as user services; ccstatusline; workmux; the agents' tmux and zsh role files | ✓ | |
 | `secrets` | sops-nix with `~/.sops-nix/key.txt`: the LLM keys and the Forgejo push token | ✓ | |
 | `kitty` | kitty's config, with its font and colours rendered live from the style and palette, a quieter bell, and fontconfig's defaults from the style | ✓ | |
+| `ghostty` | Ghostty's config, with the same font and colours, and `fontAntialias` honoured, which kitty can't do | ✓ | |
 
 Without the identity role, git has no `user.email`, so a commit on a server
 fails instead of going out under your name. If one server really needs an

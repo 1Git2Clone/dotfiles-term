@@ -156,6 +156,8 @@ ok "zsh starts clean from store links, agents role on, identity set" \
   '[[ $probe == "probe 1 1 1 1 [ivan@hu-tao.dev]" ]]' 'printf "%s\n" "$probe"'
 ok "kitty role: config and its colour template" \
   '[[ -e $W/.config/kitty/kitty.conf && -e $W/.config/term-colors/templates/kitty.conf && -e $W/.config/kitty/bell.conf ]]'
+ok "ghostty role: config, its template and its hook" \
+  '[[ -e $W/.config/ghostty/config && -e $W/.config/term-colors/templates/ghostty.conf && -x $W/.config/term-colors/hooks.d/ghostty ]]'
 ok "no placeholder outside templates" \
   '! grep -rlE "@(primary|tertiary|crust|onPrimary|font|fontMono)@" -- $(find -L "$W" -type f -not -path "*/term-colors/templates/*" -not -path "*/nvim/*" -not -path "*/opencode/*")'
 
