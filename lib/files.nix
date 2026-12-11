@@ -16,7 +16,11 @@ rec {
         in
         {
           name = if prefix == "" then rel else "${prefix}/${rel}";
-          value.source = file;
+          # Inside the directory's one store copy, not the file alone: a path
+          # value would be copied to the store by itself, and a script that
+          # finds its siblings off its real location (zsh-syntax-highlighting's
+          # ${0:A:h}) would find none.
+          value.source = "${dir}/${rel}";
         }
       ) (lib.filesystem.listFilesRecursive dir)
     );
