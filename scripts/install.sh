@@ -95,6 +95,7 @@ do_install() {
     p=$(dirname "$t")
     while [[ $p != . ]]; do
       if [[ -e $HOME/$p && ! -d $HOME/$p ]]; then
+        # shellcheck disable=SC2088 # ~ is for the reader, not expanded
         die "~/$p is a file, but ~/$t needs it to be a directory. Move it and push again; nothing was changed."
       fi
       p=$(dirname "$p")
@@ -154,7 +155,7 @@ do_install() {
 
   # The colours, from the palette just installed (the next prompt would too).
   if [[ -x $HOME/.local/bin/term-colors-apply ]]; then
-    "$HOME/.local/bin/term-colors-apply" --force || warn "term-colors-apply failed; run it again once fixed."
+    bash "$HOME/.local/bin/term-colors-apply" --force || warn "term-colors-apply failed; run it again once fixed."
   fi
 
   say "Installed: $n files linked from $root/current."

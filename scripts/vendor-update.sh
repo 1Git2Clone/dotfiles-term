@@ -10,7 +10,12 @@
 # docs and demo media stay upstream. vendor/VENDOR.md records the commit each
 # ref resolved to. Review the result with `git diff --stat vendor/`.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+# The checkout it is run from: under `nix run` the script itself is in the store.
+cd "$(git rev-parse --show-toplevel)"
+[[ -f vendor/sources.tsv ]] || {
+  echo "run from a dotfiles-term checkout" >&2
+  exit 1
+}
 
 sources=vendor/sources.tsv
 if [[ $# -eq 2 ]]; then
