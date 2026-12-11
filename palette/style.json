@@ -1,0 +1,10 @@
+{
+  "font": "JetBrainsMono Nerd Font",
+  "fontSize": 10,
+  "fontMono": "JetBrainsMono Nerd Font",
+  "fontMonoSize": 9,
+  "windowOpacity": 0.95,
+  "windowOpacityInactive": 0.85,
+  "terminalOpacity": 0.95,
+  "terminalOpacityInactive": 0.9
+}

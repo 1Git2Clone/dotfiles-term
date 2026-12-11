@@ -59,6 +59,8 @@ out=$(run 2>&1)
 ok "every manifest entry linked ($n)" '[[ $(linkcount) == "$n" ]]'
 ok "seed copied, not linked" '[[ -f $HOME/.config/nvim/lazy-lock.json && ! -L $HOME/.config/nvim/lazy-lock.json ]]'
 ok "palette seeded" '[[ -f $HOME/.config/term-colors/scheme.json && ! -L $HOME/.config/term-colors/scheme.json ]]'
+ok "style seeded, its defaults linked" \
+  '[[ -f $HOME/.config/term-colors/style.json && ! -L $HOME/.config/term-colors/style.json && -L $HOME/.config/term-colors/style.defaults.json ]]'
 ok "incoming consumed" '[[ ! -e $R/incoming && -d $R/current ]]'
 ok "colours rendered, no placeholder left" \
   '[[ -s $HOME/.local/state/term-colors/starship.toml ]] && ! grep -rqE "@[A-Za-z]+@" "$HOME/.local/state/term-colors"' \
@@ -75,6 +77,17 @@ sed -i 's/"primary": "[0-9a-fA-F]*"/"primary": "00ff00"/' "$HOME/.config/term-co
 touch -d '+1 min' "$HOME/.config/term-colors/scheme.json"
 bash "$HOME/.local/bin/term-colors-apply" >/dev/null 2>&1
 ok "edit re-renders" 'grep -q "#00ff00" "$HOME/.local/state/term-colors/starship.toml"'
+
+echo "2b. live style"
+mkdir -p "$HOME/.config/term-colors/templates"
+echo 'font @font@ @fontMono@' >"$HOME/.config/term-colors/templates/style-probe"
+echo '{"font": "Probe Sans"}' >"$HOME/.config/term-colors/style.json"
+touch -d '+2 min' "$HOME/.config/term-colors/style.json"
+bash "$HOME/.local/bin/term-colors-apply" >/dev/null 2>&1
+ok "style edit re-renders; unset keys fall back to the defaults" \
+  '[[ $(cat "$HOME/.local/state/term-colors/style-probe") == "font Probe Sans "?* ]] && ! grep -q @ "$HOME/.local/state/term-colors/style-probe"' \
+  'cat "$HOME/.local/state/term-colors/style-probe"'
+rm "$HOME/.config/term-colors/templates/style-probe"
 
 echo "3. re-push, nothing changed"
 echo '{"mine":1}' >"$HOME/.config/nvim/lazy-lock.json"
@@ -144,7 +157,7 @@ ok "zsh starts clean from store links, agents role on, identity set" \
 ok "kitty role: config and its colour template" \
   '[[ -e $W/.config/kitty/kitty.conf && -e $W/.config/term-colors/templates/kitty.conf && -e $W/.config/kitty/bell.conf ]]'
 ok "no placeholder outside templates" \
-  '! grep -rlE "@(primary|tertiary|crust|onPrimary)@" -- $(find -L "$W" -type f -not -path "*/term-colors/templates/*" -not -path "*/nvim/*" -not -path "*/opencode/*")'
+  '! grep -rlE "@(primary|tertiary|crust|onPrimary|font|fontMono)@" -- $(find -L "$W" -type f -not -path "*/term-colors/templates/*" -not -path "*/nvim/*" -not -path "*/opencode/*")'
 
 echo
 if ((fails)); then

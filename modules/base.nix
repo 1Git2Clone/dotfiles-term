@@ -8,7 +8,8 @@
 # is the palette, an ordinary file you edit in place on any machine. nvim, the
 # tmux popups and term-colors-apply read it live; the last renders the
 # templates (starship, lazygit, ...) whenever it changes. palette/scheme.json
-# here only seeds it on a machine that has none.
+# here only seeds it on a machine that has none. ~/.config/term-colors/
+# style.json is the same for fonts and opacity, over palette/style.json.
 {
   config,
   lib,
@@ -42,6 +43,11 @@ in
   config = lib.mkIf config.term.roles.base {
     term.files =
       files.fromDir ../home/base
+      // {
+        # The defaults under style.json, linked so a key added later reaches
+        # a style.json written before it.
+        ".config/term-colors/style.defaults.json".source = ../palette/style.json;
+      }
       // files.fromDir' ".local/share/zsh/plugins" ../vendor/zsh
       // files.fromDir' ".local/share/tmux/plugins" ../vendor/tmux
       // lib.filterAttrs (target: _: !(lib.elem (lib.removePrefix ".config/nvim/" target) nvimState)) (
@@ -66,6 +72,8 @@ in
         # Yours once written: a push or switch never touches it again. To go
         # back to the default, delete it and switch/push.
         ".config/term-colors/scheme.json" = ../palette/scheme.json;
+        # Fonts and opacity, one key each: every app's font comes from here.
+        ".config/term-colors/style.json" = ../palette/style.json;
       };
 
     # Render once the new templates are linked. Workstation only; install.sh
