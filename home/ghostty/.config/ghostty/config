@@ -1,0 +1,12 @@
+# Font and colours: style.json and the palette, rendered live by
+# term-colors-apply into the two files included here. Its ghostty hook writes
+# the smoothing flag and sends USR2, which makes ghostty reload.
+config-file = ?style
+config-file = ?smoothing
+
+background-opacity = 0.95
+cursor-style = block
+mouse-hide-while-typing = true
+confirm-close-surface = false
+# Hyprland draws the frame.
+window-decoration = none

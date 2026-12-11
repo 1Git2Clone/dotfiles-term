@@ -34,7 +34,7 @@ the family `fc-list : family` prints.
 | `fontMono` | `JetBrainsMono Nerd Font` | terminals, code, and the `monospace` family |
 | `fontMonoSize` | `9` | kitty's size, in points |
 | `fontSymbols` | `JetBrainsMono Nerd Font Mono` | the Nerd Font icons in kitty (prompt, git, folders), whatever `fontMono` is |
-| `fontAntialias` | `true` | smoothed glyph edges; `false` keeps a pixel font like Monocraft sharp, so its small letters stay readable |
+| `fontAntialias` | `true` | smoothed glyph edges; `false` keeps a pixel font like Monocraft sharp, so its small letters stay readable. Ghostty and fontconfig's programs honour it; kitty always smooths |
 | `windowOpacity` | `0.95` | Hyprland's focused windows |
 | `windowOpacityInactive` | `0.85` | Hyprland's unfocused windows |
 | `terminalOpacity` | `0.95` | Hyprland's focused terminals |
@@ -71,6 +71,7 @@ When it exists, caelestia's live scheme
 | `ccstatusline.json` | ccstatusline | `~/.config/ccstatusline/settings.json` links to it |
 | `workmux.yaml` | workmux | merged into its `config.yaml` by `hooks.d/workmux` |
 | `kitty.conf` | kitty (colours and font) | `~/.config/kitty/colors.conf` links to it; `hooks.d/kitty` sends `USR1` |
+| `ghostty.conf` | Ghostty (colours and font) | `~/.config/ghostty/style` links to it; `hooks.d/ghostty` writes the smoothing flag and sends `USR2` |
 
 `term-colors-apply --force` renders by hand, and `--scheme` prints which
 palette is in use. [The renderer](../architecture/renderer.md) covers how.

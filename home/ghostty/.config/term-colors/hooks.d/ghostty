@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# ghostty's smoothing is a flag, not a value a template can take, so it is
+# written here from style.json's fontAntialias. Then USR2 reloads ghostty.
+set -euo pipefail
+state=${XDG_STATE_HOME:-$HOME/.local/state}/term-colors
+style=${2:-$state/style.json}
+flag=no-monochrome
+if [[ -r $style && $(jq -r .fontAntialias "$style") == false ]]; then
+  flag=monochrome
+fi
+mkdir -p "$state"
+printf 'freetype-load-flags = %s\n' "$flag" >"$state/.ghostty-smoothing.conf"
+mv -f "$state/.ghostty-smoothing.conf" "$state/ghostty-smoothing.conf"
+command -v pkill >/dev/null || exit 0
+pkill -USR2 -x ghostty || true

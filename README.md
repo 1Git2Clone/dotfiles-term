@@ -34,6 +34,7 @@ documentation.**
 | `agents` | Claude Code, opencode, Codex, Cursor, Grok and Pi, one MCP catalog for all six, workmux | ✓ | |
 | `secrets` | sops-nix: the LLM keys and the Forgejo push token | ✓ | |
 | `kitty` | kitty, its font and colours rendered live, a quieter bell | ✓ | |
+| `ghostty` | Ghostty, the same, and sharp pixel fonts with `fontAntialias: false` | ✓ | |
 
 ## Use
 
