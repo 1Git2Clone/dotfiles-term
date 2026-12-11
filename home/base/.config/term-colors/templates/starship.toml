@@ -1,6 +1,6 @@
 format = """
 [░▒▓](@primaryFixedDim@)\
-[  ](bg:@primaryFixedDim@ fg:@crust@)\
+$os\
 [](bg:@primary@ fg:@primaryFixedDim@)\
 $directory\
 [](fg:@primary@ bg:@secondaryContainer@)\
@@ -14,6 +14,37 @@ $php\
 $time\
 [ ](fg:@surfaceContainerHigh@)\
 \n$cmd_duration$character"""
+
+# The distro of the machine you are on, detected per machine -- so a server
+# over ssh shows its own. Nerd Font glyphs; a distro not listed falls back to
+# starship's own symbol.
+[os]
+disabled = false
+style = "bg:@primaryFixedDim@ fg:@crust@"
+format = "[ $symbol ]($style)"
+
+[os.symbols]
+Arch = ""
+CachyOS = ""
+EndeavourOS = ""
+Manjaro = ""
+Debian = ""
+Ubuntu = ""
+Raspbian = ""
+Fedora = ""
+Redhat = ""
+RedHatEnterprise = ""
+CentOS = ""
+AlmaLinux = ""
+RockyLinux = ""
+openSUSE = ""
+SUSE = ""
+Gentoo = ""
+Alpine = ""
+NixOS = ""
+Linux = ""
+Macos = ""
+FreeBSD = ""
 
 [directory]
 style = "fg:@onPrimary@ bg:@primary@"
