@@ -10,3 +10,6 @@ mouse-hide-while-typing = true
 confirm-close-surface = false
 # Hyprland draws the frame.
 window-decoration = none
+# The pixels left over below the last row, split above and below as kitty
+# does, so tmux's status bar isn't lifted off the bottom edge.
+window-padding-balance = true
