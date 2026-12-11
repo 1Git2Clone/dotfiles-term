@@ -203,3 +203,9 @@ re-vendors from `vendor/sources.tsv` and fails on any difference.
 `nvim-config` and `cli-utils` are read as source trees only, and nothing from
 them is built. Both are locked to a revision, so a push to either needs
 `nix flake update nvim-config cli-utils`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party files keep their own licenses: the
+plugins in `vendor/` (each with its upstream license file) and the opencode
+agents and skills that ship a `LICENSE.txt`.
