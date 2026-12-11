@@ -67,7 +67,11 @@ do_install() {
   trap '[[ $installed == 1 ]] || rm -rf "$root/incoming"' EXIT
 
   # ── Requirements ─────────────────────────────────────────────────────────
-  local kind cmd missing=()
+  # On the PATH the new shells will have (the incoming exports.sh), so a
+  # user install in ~/.local/bin or ~/.npm-global/bin counts.
+  local kind cmd missing=() newpath
+  newpath=$(bash -c '. "$1" >/dev/null 2>&1; printf %s "$PATH"' _ "$new/home/.profile.d/exports.sh" || true)
+  local PATH=${newpath:-$PATH}
   while read -r kind cmd; do
     [[ -n $cmd ]] || continue
     command -v "$cmd" >/dev/null 2>&1 && continue
@@ -78,7 +82,7 @@ do_install() {
     fi
   done <"$new/requirements"
   if ((${#missing[@]})); then
-    die "Required, not installed: ${missing[*]}. Install them with the system's package manager; nothing was changed."
+    die "Required, not installed: ${missing[*]}. Install them (system packages, or a user install on the PATH ~/.profile.d sets up); nothing was changed."
   fi
 
   # ── Collisions ───────────────────────────────────────────────────────────
