@@ -163,11 +163,38 @@ modules/             default.nix (term.* options -> home-manager), one module pe
 home/<role>/         files placed in $HOME as they are
 lib/                 files.nix, server-tree.nix
 mcp/                 the MCP catalog and its renderer for the six agents
-scripts/             install.sh (servers), switch.sh, push.sh, vendor-update.sh
+scripts/             install.sh (servers), switch.sh, push.sh, vendor-update.sh, check-encrypted.sh
+tests/               end-to-end tests on fake homes, run by `nix flake check`
 vendor/              third-party zsh/tmux plugins
 palette/             scheme.json: the default palette, seeded once
 data/  secrets/
 ```
+
+## Checks
+
+`nix flake check` builds the server tree (which fails on any `/nix/store`
+reference), the workstation generation and both apps, then runs `tests/`.
+The tests install the server tree into fake homes through every path:
+
+- fresh install, a live palette edit and a re-push;
+- a collision declined, then one accepted;
+- a missing requirement, and one found only in `~/.local/bin`;
+- a file dropped from the tree, and uninstall.
+
+After the install they start the shells it leaves. They also check the role
+split: a server tree with nothing of your identity or the agents, and a
+workstation with both.
+
+The pre-commit hooks run nixfmt, statix, deadnix, shellcheck and `zsh -n`.
+They also check that every value in `secrets/` is encrypted and that
+`flake.lock` has no local inputs. To install them once per clone:
+
+```sh
+nix develop .#ci -c pre-commit install
+```
+
+CI (`.forgejo/workflows/ci.yml`) runs the hooks and every check. It also
+re-vendors from `vendor/sources.tsv` and fails on any difference.
 
 ## Inputs
 

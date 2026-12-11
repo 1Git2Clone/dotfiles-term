@@ -45,8 +45,9 @@ in
 
       # git's credential-store format, read by ~/.config/git/identity's helper
       # for git.hu-tao.dev. A PAT with write scope.
-      templates."git-credentials-hutao".content =
-        "https://hutao:${config.sops.placeholder."git/forgejo_push_token"}@git.hu-tao.dev";
+      templates."git-credentials-hutao".content = "https://hutao:${
+        config.sops.placeholder."git/forgejo_push_token"
+      }@git.hu-tao.dev";
     };
   };
 }

@@ -1,6 +1,11 @@
 # Who you are: the half of git config that must never reach a server, and the
 # terminal side of signing. ~/.gitconfig (base) includes the file this writes.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   secrets = config.term.roles.secrets;
 

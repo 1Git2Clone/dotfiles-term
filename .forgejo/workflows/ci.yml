@@ -1,0 +1,65 @@
+# `nix-node` is the runner label with both nix and node, which the checkout
+# action needs.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Format and lint
+    runs-on: nix-node
+    env:
+      # A prompt in a non-interactive container is a hang that burns the full
+      # job timeout; this turns it into an immediate, readable failure.
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The same hooks as the local commit hook: nixfmt, statix, deadnix,
+      # shellcheck, file hygiene, encrypted secrets, no local flake inputs.
+      - name: pre-commit
+        run: nix develop .#ci -c pre-commit run --all-files --show-diff-on-failure
+
+  build:
+    name: Build and test
+    runs-on: nix-node
+    env:
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Evaluates both homes and every output.
+      - name: nix flake check (eval)
+        run: nix flake check --no-build --print-build-logs
+
+      # The server tree (fails on any /nix/store reference), the workstation
+      # generation (sops-nix checks secrets.yaml has every key it renders),
+      # both apps (shellchecked by writeShellApplication), and tests/: every
+      # install path on a fake home, the shells left behind, and the role
+      # split -- no identity or agents on a server.
+      - name: Build checks and run tests
+        run: |
+          nix build --print-build-logs \
+            .#checks.x86_64-linux.serverTree \
+            .#checks.x86_64-linux.workstation \
+            .#checks.x86_64-linux.switchApp \
+            .#checks.x86_64-linux.pushApp \
+            .#checks.x86_64-linux.tests
+
+      # vendor/ must be exactly what scripts/vendor-update.sh makes from
+      # vendor/sources.tsv: no hand edits to upstream code.
+      - name: Vendored plugins match their pins
+        run: |
+          nix run .#vendor-update
+          git status --porcelain -- vendor
+          test -z "$(git status --porcelain -- vendor)"

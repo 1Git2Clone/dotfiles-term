@@ -36,6 +36,7 @@ PATH="$PATH:$HOME/go/bin"
 PATH="$PATH:$HOME/.opencode/bin"
 
 # The month names, for `mkdir "${MONTHS[@]}"` (pivots off your CWD).
+# shellcheck disable=SC2034 # for the interactive shell
 MONTHS=(
   "January"
   "February"

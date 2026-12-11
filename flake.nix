@@ -83,6 +83,15 @@
       };
 
       # Also under checks, so `nix flake check` builds (and shellchecks) both.
+      lintTools = with pkgs; [
+        pre-commit
+        nixfmt
+        statix
+        deadnix
+        shellcheck
+        zsh
+      ];
+
       switchApp = pkgs.writeShellApplication {
         name = "dotfiles-term-switch";
         runtimeEnv = {
@@ -142,20 +151,25 @@
 
       checks.${system} = {
         inherit serverTree switchApp pushApp;
+        # Every install path on a fake home, plus the shells it leaves.
+        tests = import ./tests {
+          inherit pkgs serverTree;
+          generation = homes.workstation.activationPackage;
+        };
         workstation = homes.workstation.activationPackage;
       };
 
-      devShells.${system}.default = pkgs.mkShell {
-        packages = with pkgs; [
-          sops
-          age
-          yq-go
-          nixfmt
-          statix
-          deadnix
-          shellcheck
-          shfmt
-        ];
+      devShells.${system} = {
+        default = pkgs.mkShell {
+          packages = lintTools ++ [
+            pkgs.sops
+            pkgs.age
+            pkgs.yq-go
+            pkgs.shfmt
+          ];
+        };
+        # What CI and the pre-commit hooks run in.
+        ci = pkgs.mkShell { packages = lintTools; };
       };
 
       formatter.${system} = pkgs.nixfmt;
