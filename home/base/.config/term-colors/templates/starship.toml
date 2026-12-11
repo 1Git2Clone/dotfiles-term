@@ -1,0 +1,75 @@
+format = """
+[░▒▓](@primaryFixedDim@)\
+[  ](bg:@primaryFixedDim@ fg:@crust@)\
+[](bg:@primary@ fg:@primaryFixedDim@)\
+$directory\
+[](fg:@primary@ bg:@secondaryContainer@)\
+$git_branch\
+$git_status\
+$rust\
+$nodejs\
+$python\
+$golang\
+$php\
+$time\
+[ ](fg:@surfaceContainerHigh@)\
+\n$cmd_duration$character"""
+
+[directory]
+style = "fg:@onPrimary@ bg:@primary@"
+format = "[ $path ]($style)"
+# truncation_length = 3
+# truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents/Code" = "{}"
+"Documents" = "🗂"
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+[git_branch]
+symbol = ""
+style = "bg:@secondaryContainer@"
+format = '[[ $symbol $branch ](fg:@primary@ bg:@secondaryContainer@)]($style)'
+
+[git_status]
+style = "bg:@secondaryContainer@"
+format = '[[($all_status$ahead_behind )](fg:@primary@ bg:@secondaryContainer@)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:@surfaceContainerHighest@"
+format = '[[ $symbol ($version) ](fg:@primary@ bg:@secondaryContainer@)]($style)'
+
+[rust]
+symbol = "🦀"
+style = "bg:@surfaceContainerHighest@"
+format = '[[ $symbol ($version) ](fg:@primary@ bg:@secondaryContainer@)]($style)'
+
+[golang]
+symbol = "🐹 "
+style = "bg:@surfaceContainerHighest@"
+format = '[[ $symbol ($version) ](fg:@primary@ bg:@secondaryContainer@)]($style)'
+
+[php]
+symbol = ""
+style = "bg:@surfaceContainerHighest@"
+format = '[[ $symbol ($version) ](fg:@primary@ bg:@secondaryContainer@)]($style)'
+
+[python]
+symbol = ""
+style = "bg:@surfaceContainerHighest@"
+format = '[[ $symbol ($version) ](fg:@primary@ bg:@secondaryContainer@)]($style)'
+
+[time]
+disabled = true
+time_format = "%R"                                      # Hour:Minute Format
+style = "bg:@surfaceContainerHigh@"
+format = '[[  $time ](fg:@kpositive@ bg:@surfaceContainerHigh@)]($style)'
+
+[cmd_duration]
+min_time = 1000
+show_milliseconds = true
+style = "bg:@surfaceContainerHigh@"
+format = '[[  $duration ](fg:@kpositive@ bg:@surfaceContainerHigh@)]($style)'

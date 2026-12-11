@@ -1,0 +1,24 @@
+git:
+  overrideGpg: true
+
+gui:
+  theme:
+    activeBorderColor:
+      - "@primary@"
+      - bold
+    inactiveBorderColor:
+      - "@term5@"
+    optionsTextColor:
+      - "@onSecondaryContainer@"
+    selectedLineBgColor:
+      - "@onSecondaryFixedVariant@"
+    selectedRangeBgColor:
+      - "@onSecondaryFixedVariant@"
+    cherryPickedCommitBgColor:
+      - "@onSecondaryFixedVariant@"
+    cherryPickedCommitFgColor:
+      - "@onSecondaryContainer@"
+    unstagedChangesColor:
+      - "@primary@"
+    defaultFgColor:
+      - "@primaryFixedDim@"

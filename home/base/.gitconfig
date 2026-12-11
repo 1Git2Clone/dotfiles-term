@@ -1,0 +1,43 @@
+# Shared by every machine. Who you are -- name, email, signing, credentials --
+# is not in here: the identity role writes it to ~/.config/git/identity, and
+# a machine without that role has none, so a commit there fails until you set
+# one rather than going out as you. ~/.config/git/local is never managed: put
+# anything one machine needs (a deploy identity on a server) there. git skips
+# an include whose file is missing.
+[ghq]
+  root = ~/Projects
+[init]
+  defaultBranch = main
+[filter "lfs"]
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+[url "https://github.com/1Git2Clone/"]
+  insteadOf = "gh/1g2c/"
+[url "https://github.com/"]
+  insteadOf = "gh/"
+[url "https://gitlab.com/1Kill2Steal/"]
+  insteadOf = "gl/1k2s/"
+[url "https://gitlab.com/"]
+  insteadOf = "gl/"
+[url "https://codeberg.org/1Kill2Steal/"]
+  insteadOf = "cb/1k2s/"
+[url "https://codeberg.org/"]
+  insteadOf = "cb/"
+[alias]
+  pushall = !git remote | xargs -L1 git push --all
+[pull]
+  rebase = true
+[diff]
+  tool = nvimdiff
+[difftool "nvimdiff"]
+  path = nvim
+[difftool]
+  prompt = false
+
+# Last, so they override the above.
+[include]
+  path = ~/.config/git/identity
+[include]
+  path = ~/.config/git/local

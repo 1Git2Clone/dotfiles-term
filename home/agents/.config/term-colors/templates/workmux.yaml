@@ -1,0 +1,31 @@
+# Merged over ~/.config/workmux/config.yaml by the workmux hook after every
+# render (workmux writes that file itself: `T` in the dashboard saves the
+# scheme there, so it is merged into rather than replaced).
+nerdfont: true
+# Inside the repo, not a <repo>__worktrees sibling: ghq owns the level beside
+# it and would list each sibling worktree as a repo of its own.
+worktree_dir: .worktrees
+# info/exclude rather than a global ignore: it is per clone, so a fresh
+# `ghq get` gets it on its first worktree.
+post_create:
+  - 'e="$(git rev-parse --git-common-dir)/info/exclude"; grep -qxF .worktrees "$e" 2>/dev/null || echo .worktrees >> "$e"'
+# ANSI names, so they follow the terminal's palette. The text is the one
+# colour off the ANSI 16: nvim's comment pink, from the live palette.
+theme:
+  mode: dark
+  custom:
+    text: "@primaryFixedDim@"
+    dimmed: "8"
+    border: red
+    help_border: red
+    help_muted: "8"
+    header: lightred
+    accent: lightred
+    current_worktree_fg: lightred
+    keycap: yellow
+    info: magenta
+    success: green
+    warning: yellow
+    danger: red
+    current_row_bg: black
+    highlight_row_bg: "0"
