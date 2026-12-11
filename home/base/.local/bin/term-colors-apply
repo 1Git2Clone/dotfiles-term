@@ -1,30 +1,38 @@
 #!/usr/bin/env bash
-# Render the colour templates from the live palette, then run the hooks.
+# Render the templates from the live palette and style, then run the hooks.
 #
-#   term-colors-apply           render if the palette or a template changed
+#   term-colors-apply           render if the palette, style or a template changed
 #   term-colors-apply --force   render regardless
 #   term-colors-apply --scheme  print the palette file in use, and exit
 #
 # The palette is caelestia's live scheme when there is one, else
 # ~/.config/term-colors/scheme.json, a plain file of yours: edit it in place.
+# The style (fonts, opacity) is ~/.config/term-colors/style.json, yours too,
+# over style.defaults.json, the repo's, so a key you never set still renders.
 # Every trigger ends here: each zsh prompt (cheap: two stats), the
 # workstation's systemd path unit (instant), and install/activation.
 #
 #   ~/.config/term-colors/templates/<name>  @key@ is replaced by #rrggbb,
 #                                           @key.hex@ by rrggbb (append an
 #                                           alpha: @key.hex@ee) and @key.rgb@
-#                                           by r,g,b (rgba(@key.rgb@, 0.5))
+#                                           by r,g,b (rgba(@key.rgb@, 0.5));
+#                                           a style key's @key@ by its value
 #   ~/.local/state/term-colors/<name>       the rendered file, which the program
 #                                           is pointed at (STARSHIP_CONFIG,
 #                                           LG_CONFIG_FILE, a link, ...)
-#   ~/.config/term-colors/hooks.d/*         run afterwards with the palette path:
-#                                           whatever must be told (tmux) or
-#                                           merged rather than replaced
+#   ~/.local/state/term-colors/style.json   the style in effect, defaults merged
+#   ~/.config/term-colors/hooks.d/*         run afterwards with the palette and
+#                                           style paths: whatever must be told
+#                                           (tmux) or merged rather than replaced
 set -euo pipefail
 
 config=${XDG_CONFIG_HOME:-$HOME/.config}/term-colors
 state=${XDG_STATE_HOME:-$HOME/.local/state}/term-colors
 stamp=$state/.rendered
+styles=()
+for f in "$config/style.defaults.json" "$config/style.json"; do
+  [[ -r $f ]] && styles+=("$f")
+done
 
 scheme=${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json
 [[ -r $scheme ]] || scheme=$config/scheme.json
@@ -51,7 +59,7 @@ esac
 # relinked counts too: no -L, so it is the link's own mtime that is compared,
 # not its store target's (always 1970).
 if [[ -e $stamp && ! $scheme -nt $stamp ]]; then
-  newer=$(find "$config/templates" "$config/hooks.d" -newer "$stamp" -print -quit 2>/dev/null || true)
+  newer=$(find "$config/templates" "$config/hooks.d" "${styles[@]}" -newer "$stamp" -print -quit 2>/dev/null || true)
   [[ -z $newer ]] && exit 0
 fi
 
@@ -66,20 +74,28 @@ sed_prog=$(jq -r '
     "s/@\(.key)\\.rgb@/\([.value[0:2], .value[2:4], .value[4:6]] | map(byte | tostring) | join(","))/g"
 ' "$scheme")
 
+# The style: later files win key by key. Values are free text, so the sed
+# replacement's \, / and & are escaped.
+jq -s 'reduce .[] as $s ({}; . * $s)' "${styles[@]}" </dev/null >"$state/.style.json"
+mv -f "$state/.style.json" "$state/style.json"
+sed_prog+=$'\n'$(jq -r '
+  to_entries[] | "s/@\(.key)@/\(.value | tostring | gsub("(?<c>[\\\\/&])"; "\\\(.c)"))/g"
+' "$state/style.json")
+
 shopt -s nullglob
 for tpl in "$config"/templates/*; do
   name=${tpl##*/}
   tmp=$(mktemp "$state/.$name.XXXXXX")
   sed -e "$sed_prog" "$tpl" >"$tmp"
   left=$(grep -oE '@[A-Za-z0-9_]+(\.(hex|rgb))?@' "$tmp" | sort -u | tr '\n' ' ' || true)
-  [[ -z $left ]] || echo "term-colors-apply: $name: not in the palette: $left" >&2
+  [[ -z $left ]] || echo "term-colors-apply: $name: not in the palette or style: $left" >&2
   chmod 644 "$tmp"
   mv -f "$tmp" "$state/$name" # atomic: a reader never sees half a file
 done
 
 for hook in "$config"/hooks.d/*; do
   [[ -x $hook ]] || continue
-  "$hook" "$scheme" || echo "term-colors-apply: hook ${hook##*/} failed" >&2
+  "$hook" "$scheme" "$state/style.json" || echo "term-colors-apply: hook ${hook##*/} failed" >&2
 done
 
 touch "$stamp"
