@@ -1,0 +1,7 @@
+# W20 repeated_keys -- disabled deliberately, as in nixos-dotfiles.
+#
+# The modules are organised in commented sections by concern (the files, the
+# colours, the requirements), each setting `term.*` and `home.*` side by side.
+# Collapsing by key would scatter every section across the file; the module
+# system merges these by design.
+disabled = ["repeated_keys"]

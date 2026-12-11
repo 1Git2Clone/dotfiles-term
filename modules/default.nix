@@ -94,8 +94,7 @@ in
     home.packages = lib.mkForce [ ];
 
     home.file = lib.mapAttrs (_: f: {
-      inherit (f) source;
-      executable = f.executable;
+      inherit (f) source executable;
     }) cfg.files;
 
     home.activation.termSeeds = lib.hm.dag.entryAfter [ "writeBoundary" ] (
