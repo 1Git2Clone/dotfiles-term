@@ -4,6 +4,7 @@
   "fontMono": "JetBrainsMono Nerd Font",
   "fontMonoSize": 9,
   "fontSymbols": "JetBrainsMono Nerd Font Mono",
+  "fontSymbolsAdjust": "0%",
   "fontAntialias": true,
   "windowOpacity": 0.95,
   "windowOpacityInactive": 0.85,

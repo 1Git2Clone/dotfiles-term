@@ -33,7 +33,8 @@ the family `fc-list : family` prints.
 | `fontSize` | `10` | the interface's size, in points |
 | `fontMono` | `JetBrainsMono Nerd Font` | terminals, code, and the `monospace` family |
 | `fontMonoSize` | `9` | kitty's size, in points |
-| `fontSymbols` | `JetBrainsMono Nerd Font Mono` | the Nerd Font icons in kitty (prompt, git, folders), whatever `fontMono` is |
+| `fontSymbols` | `JetBrainsMono Nerd Font Mono` | the Nerd Font icons in kitty and Ghostty (prompt, git, folders), whatever `fontMono` is |
+| `fontSymbolsAdjust` | `0%` | the icons' height in Ghostty, as a change: `25%` is a quarter taller. kitty has no such setting |
 | `fontAntialias` | `true` | smoothed glyph edges; `false` keeps a pixel font like Monocraft sharp, so its small letters stay readable. Ghostty and fontconfig's programs honour it; kitty always smooths |
 | `windowOpacity` | `0.95` | Hyprland's focused windows |
 | `windowOpacityInactive` | `0.85` | Hyprland's unfocused windows |
