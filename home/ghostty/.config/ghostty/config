@@ -13,6 +13,8 @@ font-thicken = true
 cursor-style = block
 mouse-hide-while-typing = true
 confirm-close-surface = false
+# No in-window toasts on clipboard copies or config reloads.
+app-notifications = false
 # Hyprland draws the frame.
 window-decoration = none
 # The pixels left over below the last row, split above and below as kitty
