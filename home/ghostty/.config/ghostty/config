@@ -14,6 +14,11 @@ font-thicken = true
 # delete-word in zsh, bash and Neovim. Alt+Backspace arrives here as
 # Ctrl+Backspace (Hyprland's mac_bind).
 keybind = ctrl+backspace=text:\x17
+# Plain text only. The default, mixed, adds HTML that breaks a line at every
+# colour change, and browsers paste the HTML.
+keybind = ctrl+shift+c=copy_to_clipboard:plain
+keybind = ctrl+insert=copy_to_clipboard:plain
+keybind = copy=copy_to_clipboard:plain
 cursor-style = block
 mouse-hide-while-typing = true
 confirm-close-surface = false
