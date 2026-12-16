@@ -99,11 +99,11 @@
     },
     "nvim-config": {
       "locked": {
-        "lastModified": 1797019881,
-        "narHash": "sha256-YayPzWmJnocEYL/RXWl+qCNkW90wjbleDl7ypnKUb5U=",
+        "lastModified": 1797440119,
+        "narHash": "sha256-Fz2eoOFlHa+zg/H39p738aT/R9jSprztnzyljs/H8to=",
         "ref": "main",
-        "rev": "6dcca654c97f18bde966ab1e8c0f70d8648c47b7",
-        "revCount": 72,
+        "rev": "1c41fb19e114f49b50f65741ef53b895383619ef",
+        "revCount": 73,
         "type": "git",
         "url": "https://git.hu-tao.dev/hutao/nvim-config"
       },
