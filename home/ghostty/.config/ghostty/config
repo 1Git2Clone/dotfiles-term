@@ -10,6 +10,10 @@ background-opacity = 0.95
 background-opacity-cells = true
 # A little heavier, nearer kitty's text: Ghostty's light hinting is thin.
 font-thicken = true
+# Ctrl+Backspace sends ^H, which shells read as one character back; ^W is
+# delete-word in zsh, bash and Neovim. Alt+Backspace arrives here as
+# Ctrl+Backspace (Hyprland's mac_bind).
+keybind = ctrl+backspace=text:\x17
 cursor-style = block
 mouse-hide-while-typing = true
 confirm-close-surface = false
