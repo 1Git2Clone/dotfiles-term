@@ -64,6 +64,16 @@ if (( $+commands[atuin] )); then
   }
 fi
 
+# https://github.com/bitwarden/clients (bw). bwu unlocks the vault for this
+# terminal, so tools that read BW_SESSION don't ask again; the key is never
+# stored, and bw lock invalidates it after an hour (for every terminal).
+if (( $+commands[bw] )); then
+  bwu() {
+    export BW_SESSION="$(bw unlock --raw)" || return
+    (sleep 3600; bw lock >/dev/null 2>&1) &!
+  }
+fi
+
 ###############################################################################
 # Colours: re-render the templates when the palette changed since the last
 # render (term-colors-apply). Checked in zsh, so an unchanged palette costs two
