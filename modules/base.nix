@@ -78,7 +78,7 @@ in
 
     # Render once the new templates are linked. Workstation only; install.sh
     # does the same on servers. The system's PATH, for its jq: activation runs
-    # with home-manager's own.
+    # with home-manager's own. NixOS has no /usr/bin, so its profiles too.
     home.activation.termColors =
       lib.hm.dag.entryAfter
         [
@@ -86,7 +86,7 @@ in
           "termSeeds"
         ]
         ''
-          run env PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" \
+          run env PATH="$HOME/.local/bin:$HOME/.nix-profile/bin:/etc/profiles/per-user/$USER/bin:/run/current-system/sw/bin:/usr/local/bin:/usr/bin:/bin" \
             ${lib.getExe pkgs.bash} "$HOME/.local/bin/term-colors-apply" --force \
             || warnEcho "term-colors-apply failed; colours keep their last render"
         '';
