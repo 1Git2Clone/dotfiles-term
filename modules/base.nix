@@ -112,7 +112,7 @@ in
         Service = {
           Type = "oneshot";
           # jq, sed and tmux from the system; the scripts from ~/.local/bin.
-          Environment = "PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin";
+          Environment = "PATH=%h/.local/bin:%h/.nix-profile/bin:/etc/profiles/per-user/%u/bin:/run/current-system/sw/bin:/usr/local/bin:/usr/bin:/bin";
           ExecStart = "%h/.local/bin/term-colors-apply";
         };
       };

@@ -39,7 +39,7 @@ let
     Service = {
       # Bare names resolve off this PATH through env: systemd's own lookup
       # only searches its fixed system directories.
-      Environment = "PATH=%h/.local/bin:%h/.npm-global/bin:/usr/local/bin:/usr/bin:/bin";
+      Environment = "PATH=%h/.local/bin:%h/.npm-global/bin:%h/.nix-profile/bin:/etc/profiles/per-user/%u/bin:/run/current-system/sw/bin:/usr/local/bin:/usr/bin:/bin";
       EnvironmentFile = lib.optional secrets "-${llmEnv}";
       ExecStart = "/usr/bin/env ${exec}";
       Restart = "on-failure";
