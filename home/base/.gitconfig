@@ -5,7 +5,7 @@
 # anything one machine needs (a deploy identity on a server) there. git skips
 # an include whose file is missing.
 [ghq]
-  root = ~/Projects
+  root = ~/projects
 [init]
   defaultBranch = main
 [filter "lfs"]
