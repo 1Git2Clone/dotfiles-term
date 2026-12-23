@@ -91,9 +91,9 @@ in
 
     home.stateVersion = "26.05";
 
-    # No packages: every program comes from the system. home-manager still
-    # installs its (empty) home-path into the profile; there is nothing in it.
-    home.packages = lib.mkForce [ ];
+    # No packages of its own: every program comes from the system, or from an
+    # importer (nixos-dotfiles) whose home.packages override this default.
+    home.packages = lib.mkDefault [ ];
 
     home.file = lib.mapAttrs (_: f: {
       inherit (f) source executable;
@@ -109,8 +109,11 @@ in
       )
     );
 
-    # home-manager's own manual pages and news would pull packages in.
+    # home-manager's own manual pages, man-db, its mime database and news
+    # would pull packages in.
     manual.manpages.enable = false;
+    programs.man.enable = lib.mkDefault false;
+    xdg.mime.enable = lib.mkDefault false;
     news.display = "silent";
   };
 }
