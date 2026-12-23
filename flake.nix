@@ -47,6 +47,9 @@
           # Another flake's roles (dotfiles-desktop): modules that declare
           # term.roles.<name> and write term.files like the ones here.
           modules ? [ ],
+          # An importer's own nixpkgs (nixos-dotfiles: the system's, unfree
+          # allowed), so its home.packages and the system share one store.
+          pkgs ? nixpkgs.legacyPackages.${system},
         }:
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
