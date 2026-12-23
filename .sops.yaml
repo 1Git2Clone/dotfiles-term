@@ -11,7 +11,7 @@ keys:
   # The home's own key: ~/.sops-nix/key.txt on every machine
   # (modules/secrets.nix). Only this repo's secrets are encrypted to it, so a
   # home that holds it cannot read a system's or the vps repo's secrets.
-  - &home age1f7ead3s2mphqnhh92d33vg27qhecpcmjl8er7754qsakze8ngshqg4hf0h
+  - &home age1y5vz0r2pct5078zjs5yy3el2dsudnqny6khf9e3ck5aplau29y4q5kn03m
 
   # Offline recovery key, carried over from the vps repo so a single lost
   # laptop is not a total loss. Drop this line if you would rather the two
