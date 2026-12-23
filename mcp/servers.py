@@ -11,10 +11,6 @@ def servers() -> dict[str, Server]:
             process=Stdio("npx", args=("-y", "chrome-devtools-mcp@1.13.0")),
         ),
         "dozzle": Http("https://dozzle.hu-tao.dev/api/mcp"),
-        "openrouter-image": Proxied(
-            endpoint=Http("http://127.0.0.1:8932/servers/openrouter-image/mcp"),
-            process=Stdio("openrouter-image-mcp"),
-        ),
         "playwright": Http("http://localhost:8931/mcp"),
         "sequential-thinking": Proxied(
             endpoint=Http("http://127.0.0.1:8932/servers/sequential-thinking/mcp"),

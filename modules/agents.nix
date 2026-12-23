@@ -136,7 +136,6 @@ in
         "grok"
         "pi"
         "workmux"
-        "openrouter-image-mcp"
         "python3"
       ];
     };

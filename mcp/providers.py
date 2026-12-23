@@ -57,7 +57,7 @@ class Pi(Provider):
 
 class Claude(Provider):
     path = ".claude/.mcp.json"
-    skip = frozenset({"openrouter-image", "playwright", "sequential-thinking"})
+    skip = frozenset({"playwright", "sequential-thinking"})
 
     def encode(self, server: Transport) -> Object:
         match server:

@@ -12,8 +12,7 @@ nix eval .#homeConfigurations.server.config.term.requirementsText --raw
   tree-sitter and cc (nvim-treesitter's parsers), wl-copy
 - **identity:** gpg (required), gh (optional)
 - **agents:** node, npx, mcp-proxy, playwright-mcp and codebase-memory-mcp are
-  required. The agent CLIs themselves, workmux and openrouter-image-mcp are
-  optional.
+  required. The agent CLIs themselves and workmux are optional.
 - **kitty:** kitty, pkill (both optional)
 - **ghostty:** ghostty, pkill (both optional)
 
