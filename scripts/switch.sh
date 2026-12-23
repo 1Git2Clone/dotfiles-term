@@ -17,8 +17,10 @@ die() {
 # Checked on the PATH the new shells will have, not this one's: a tool
 # installed into ~/.local/bin or ~/.npm-global/bin is found only once
 # ~/.profile.d/exports.sh is in place, which is what this switch installs.
+# The generation's own home.packages count too: an importer (nixos-dotfiles)
+# installs some requirements in the very generation this activates.
 newpath=$(bash -c '. "$1" >/dev/null 2>&1; printf %s "$PATH"' _ "$GENERATION/home-files/.profile.d/exports.sh" || true)
-PATH=${newpath:-$PATH}
+PATH=$GENERATION/home-path/bin:${newpath:-$PATH}
 missing=()
 while read -r kind cmd; do
   [[ -n $cmd ]] || continue
