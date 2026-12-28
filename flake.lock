@@ -9,11 +9,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798298496,
-        "narHash": "sha256-T+Y30R5y2Dh1TcDqBBSsiIble93TDHnLT8DxZatCVbY=",
+        "lastModified": 1798480835,
+        "narHash": "sha256-Miz7p/uYacpn1hbFxd4u/GlCHD+jggtMvdMi3PzwmHc=",
         "ref": "main",
-        "rev": "5451a0113143489172106578a1b68439e0a35672",
-        "revCount": 62,
+        "rev": "82a2fe96137b5634f737d87974f8a038153c2112",
+        "revCount": 63,
         "type": "git",
         "url": "https://git.hu-tao.dev/hutao/cli-utils"
       },
