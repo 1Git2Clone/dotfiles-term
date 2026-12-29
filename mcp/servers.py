@@ -5,6 +5,11 @@ from model import Http, Proxied, Server, Stdio
 
 def servers() -> dict[str, Server]:
     return {
+        "blender": Stdio(
+            "uvx",
+            args=("mcp-for-blender@2.7.1",),
+            env={"DISABLE_TELEMETRY": "true"},
+        ),
         "codebase-memory-mcp": Stdio("codebase-memory-mcp"),
         "chrome-devtools": Proxied(
             endpoint=Http("http://127.0.0.1:8932/servers/chrome-devtools/mcp"),
