@@ -96,15 +96,24 @@ deny() {
   exit 0
 }
 
-for c in "${candidates[@]}"; do
-  [ -n "$c" ] || continue
-  lc="$(printf '%s' "$c" | tr '[:upper:]' '[:lower:]')"
+# Check all lines against all patterns with one grep. A loop that starts a new
+# grep for each line and pattern takes about 0.1 s per line, which reaches the
+# hook timeout on large inputs.
+hit="$(
+  printf '%s\n' "${candidates[@]}" |
+    tr '[:upper:]' '[:lower:]' |
+    grep -E -m1 -f <(printf '%s\n' "${patterns[@]}")
+)" || true
+
+if [ -n "$hit" ]; then
+  # Slow path, only on a match: find the pattern for the message.
   for p in "${patterns[@]}"; do
-    if printf '%s' "$lc" | grep -Eq "$p"; then
-      deny "$p" "$c"
+    if printf '%s' "$hit" | grep -Eq "$p"; then
+      deny "$p" "$hit"
     fi
   done
-done
+  deny "unknown pattern" "$hit"
+fi
 
 # Nothing matched -> allow normal flow.
 exit 0
